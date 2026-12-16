@@ -56,13 +56,24 @@ Since 2020, New York City transit demand has fallen sharply and recovered uneven
 
 ## 🗂️ Data Sources
 
-| # | Dataset | Records | Period | Content |
-| --- | --- | --- | --- | --- |
-| 01 | Hourly subway ridership | 1,048,575 rows | Sep 2023 – Jun 2024 (sample) | Patterns by hour, station, borough and fare |
-| 02 | Daily ridership & recovery | 1,574 daily rows | Mar 2020 – Jul 2024 | Annual comparisons, daily totals, recovery by mode |
-| 03 | Terminal on-time performance | 2,524 monthly rows | Jan 2020 – Jun 2024 | Monthly on-time rate by line, division and day type |
+All data in this project is **real data published by the Metropolitan Transportation Authority (MTA)** on the NY Open Data portal. No synthetic or simulated data was used.
 
-Source: MTA open data (NY Open Data portal).
+| # | Dataset (MTA open data) | Shape (rows × columns) | Period | Content |
+| --- | --- | --- | --- | --- |
+| 01 | MTA Subway Hourly Ridership: Beginning February 2022 | 1,048,575 × 12 | Sep 2023 – Jun 2024 (sample) | Ridership by hour, station, borough, payment method and fare class |
+| 02 | MTA Daily Ridership Data: Beginning 2020 | 1,574 × 15 | Mar 2020 – Jul 2024 | Daily ridership and % of pre-pandemic level for subways, buses, LIRR, Metro-North, Access-A-Ride, bridges & tunnels and Staten Island Railway |
+| 03 | MTA Subway Terminal On-Time Performance: Beginning 2020 | 2,524 × 7 | Jan 2020 – Jun 2024 | Monthly on-time rate by line, division and day type |
+
+**Columns**
+- **Hourly ridership (12):** `transit_timestamp`, `transit_mode`, `station_complex_id`, `station_complex`, `borough`, `payment_method`, `fare_class_category`, `ridership`, `transfers`, `latitude`, `longitude`, `Georeference`
+- **Daily ridership & recovery (15):** `Date`, plus two columns (total ridership and % of comparable pre-pandemic day) for each of the 7 modes
+- **On-time performance (7):** `month`, `division`, `line`, `day_type`, `num_on_time_trips`, `num_sched_trips`, `terminal_on_time_performance`
+
+**Data quality (Python EDA):** no missing values and no duplicate rows in any of the three datasets.
+
+> **Note:** the hourly dataset is a sample capped at 1,048,575 rows (213 dates), so it should not be read as complete annual ridership.
+
+Source: [MTA open data on data.ny.gov](https://data.ny.gov)
 
 ---
 
